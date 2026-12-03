@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PK IMM FT UHAMKA | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .design-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:25px; margin-top:40px; }
+        .design-gallery img { width:100%; height:auto; display:block; object-fit:contain; border-radius:8px; }
+        .design-gallery .img-horizontal-grid { overflow:hidden; }
+        @media(max-width:600px) { .design-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <div class="logo"><a href="index.html"><img src="logoyawn.png" alt="Logo" width="50"></a></div>
+        <ul>
+            <li><a href="index.html#work">Experience</a></li>
+            <li><a href="index.html#college">Project</a></li>
+            <li><a href="index.html#skills">Skills</a></li>
+            <li><a href="index.html#org">Certification</a></li>
+            <li><a href="index.html#org">Journal</a></li>
+            <li><a href="index.html#org">Organization</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="section">
+    <h1 style="text-align:center;">PK IMM FT UHAMKA</h1>
+    <p class="project-desc">A collection of graphic design works created for PK IMM FT UHAMKA, including social media publications, event posters, campaign visuals, and organizational content.</p>
+    <div class="design-gallery" id="gallery"></div>
+</section>
+
+<script>
+const files = [
+    "3_KR_PUASA (1)", "04_KR_PUASA 1", "04_KR_PUASA 2", "06_KR_PUASA",
+    "G30SPKI (1)", "H-1 DAD (1)", "H-2 DAD (1)", "H-3 DAD (1)",
+    "HUT RI", "IDUL ADHA_1(1)", "IDUL ADHA_1", "IMM DAD 2023 (2)",
+    "MILAD (1)", "MILAD_1", "MILAD_2", "PAMOR (1)",
+    "PANCASILA (1)", "PANCASILA (2)", "POSTER WS_DIGISAIN JULI (1)",
+    "row-1-column-1 (1)", "row-1-column-1 (3)",
+    "row-1-column-2 (1)", "row-1-column-2 (2)",
+    "row-1-column-3 (1)", "row-1-column-3 (2)",
+    "SG DOKUMENTASI DAD 1", "SG DOKUMENTASI DAD 3",
+    "SG LIVE REPORT DAD 3", "SG LIVE REPORT DAD 5",
+    "02_KR_PUASA", "05_KR_PUASA", "DAD 2023", "IMM DAD 2023 (4)",
+    "MILAD (3)", "PAHLAWAN (2)", "SG DOKUMENTASI DAD 2",
+    "SG LIVE REPORT DAD 1", "SG LIVE REPORT DAD 2",
+    "SG LIVE REPORT DAD 4", "SG LIVE REPORT DAD 6",
+    "VB Webinar UMKM Sponsor Inez", "POSTER SPM EKSPOR"
+];
+
+const extensions = [".png", ".jpg", ".jpeg", ".webp"];
+const gallery = document.getElementById("gallery");
+
+files.forEach(name => {
+    const container = document.createElement("div");
+    container.className = "img-horizontal-grid";
+    const img = document.createElement("img");
+    let extIndex = 0;
+    img.alt = name;
+    img.loading = "lazy";
+    img.src = name + extensions[extIndex];
+    img.onerror = function() {
+        extIndex++;
+        if (extIndex < extensions.length) {
+            this.src = name + extensions[extIndex];
+        } else {
+            container.remove();
+            console.warn("Gambar tidak ditemukan:", name);
+        }
+    };
+    container.appendChild(img);
+    gallery.appendChild(container);
+});
+</script>
+</body>
+</html>

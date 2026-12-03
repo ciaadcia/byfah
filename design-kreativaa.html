@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreativaa | Graphic Design Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .design-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:25px; margin-top:40px; }
+        .design-gallery img { width:100%; height:auto; display:block; object-fit:contain; border-radius:8px; }
+        .design-gallery .img-horizontal-grid { overflow:hidden; }
+        @media(max-width:600px) { .design-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <div class="logo"><a href="index.html"><img src="logoyawn.png" alt="Logo" width="50"></a></div>
+        <ul>
+            <li><a href="index.html#work">Experience</a></li>
+            <li><a href="index.html#college">Project</a></li>
+            <li><a href="index.html#skills">Skills</a></li>
+            <li><a href="index.html#org">Certification</a></li>
+            <li><a href="index.html#org">Journal</a></li>
+            <li><a href="index.html#org">Organization</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="section">
+    <h1 style="text-align:center;">Kreativaa</h1>
+    <p class="project-desc">A collection of branding and graphic design works developed for Kreativaa, including logo design, brand identity, and social media visual content.</p>
+    <div class="design-gallery" id="gallery"></div>
+</section>
+
+<script>
+const files = [
+    "01 LOGO KREATIVAA",
+    "02 LOGO KREATIVAA",
+    "IG_FILOSOFI LOGO 01",
+    "IG_FILOSOFI LOGO 02",
+    "IG_FILOSOFI LOGO 03",
+    "IG_INDUSTRI KREATIF 01",
+    "IG_INDUSTRI KREATIF 02",
+    "IG_INDUSTRI KREATIF 03",
+    "IG_KREATIVAA 01",
+    "IG_KREATIVAA 02",
+    "IG_KREATIVAA 03",
+    "IG_KREATIVAA 04"
+];
+
+const extensions = [".png", ".jpg", ".jpeg", ".webp"];
+const gallery = document.getElementById("gallery");
+
+files.forEach(name => {
+    const container = document.createElement("div");
+    container.className = "img-horizontal-grid";
+    const img = document.createElement("img");
+    let extIndex = 0;
+    img.alt = name;
+    img.loading = "lazy";
+    img.src = name + extensions[extIndex];
+    img.onerror = function() {
+        extIndex++;
+        if (extIndex < extensions.length) {
+            this.src = name + extensions[extIndex];
+        } else {
+            container.remove();
+            console.warn("Gambar tidak ditemukan:", name);
+        }
+    };
+    container.appendChild(img);
+    gallery.appendChild(container);
+});
+</script>
+</body>
+</html>

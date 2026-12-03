@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pattern Design | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .design-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:25px; margin-top:40px; }
+        .design-gallery img { width:100%; height:auto; display:block; object-fit:contain; border-radius:8px; }
+        .design-gallery .img-horizontal-grid { overflow:hidden; }
+        @media(max-width:600px) { .design-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <div class="logo"><a href="index.html"><img src="logoyawn.png" alt="Logo" width="50"></a></div>
+        <ul>
+            <li><a href="index.html#work">Experience</a></li>
+            <li><a href="index.html#college">Project</a></li>
+            <li><a href="index.html#skills">Skills</a></li>
+            <li><a href="index.html#org">Certification</a></li>
+            <li><a href="index.html#org">Journal</a></li>
+            <li><a href="index.html#org">Organization</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="section">
+    <h1 style="text-align:center;">Pattern Design</h1>
+    <p class="project-desc">A collection of pattern design works featuring creative compositions, repeating elements, and unique visual patterns.</p>
+    <div class="design-gallery" id="gallery"></div>
+</section>
+
+<script>
+const files = ["pattern1", "pattern2", "pattern3", "pattern4", "pattern5"];
+
+const extensions = [".png", ".jpg", ".jpeg", ".webp"];
+const gallery = document.getElementById("gallery");
+
+files.forEach(name => {
+    const container = document.createElement("div");
+    container.className = "img-horizontal-grid";
+    const img = document.createElement("img");
+    let extIndex = 0;
+    img.alt = name;
+    img.loading = "lazy";
+    img.src = name + extensions[extIndex];
+    img.onerror = function() {
+        extIndex++;
+        if (extIndex < extensions.length) {
+            this.src = name + extensions[extIndex];
+        } else {
+            container.remove();
+            console.warn("Gambar tidak ditemukan:", name);
+        }
+    };
+    container.appendChild(img);
+    gallery.appendChild(container);
+});
+</script>
+</body>
+</html>
