@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Ilustrasi pengembangan website">
+  <rect width="320" height="180" rx="16" fill="#201a29"/>
+  <rect x="39" y="24" width="242" height="132" rx="11" fill="#302639" stroke="#c7a8e0" stroke-width="2"/>
+  <path d="M40 51h240" stroke="#876d99" stroke-width="2"/>
+  <circle cx="55" cy="38" r="4" fill="#efb6dc"/><circle cx="68" cy="38" r="4" fill="#d4b3ee"/><circle cx="81" cy="38" r="4" fill="#a78bc5"/>
+  <path d="m101 78-19 17 19 17m39-34 19 17-19 17m-15-40-12 46" fill="none" stroke="#e1c3fa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M183 77h66M183 91h46M183 105h58M183 119h34" stroke="#ae8dce" stroke-width="5" stroke-linecap="round"/>
+  <path d="M120 157h80l10 8H110z" fill="#b599ca"/>
+</svg>

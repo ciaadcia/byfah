@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0b14">
+  <title>K-Pop Playlist Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sakura-theme.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <div class="layout-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top"><span class="brand-mark">♫</span> K-POP FINDER</a>
+      <div class="sidebar-section-label">SPOTIFY ACCOUNT</div>
+      <img class="profile-image" id="profileImage" alt="" hidden>
+      <div class="profile-fallback" id="profileFallback">♫</div>
+      <a class="profile-name" id="profileName">Not connected</a>
+      <p class="profile-status" id="profileStatus">Connect Spotify to create playlists in your account.</p>
+      <button class="account-btn" id="accountBtn">CONNECT ACCOUNT</button>
+      <button class="logout-btn" id="logoutBtn" hidden>LOG OUT</button>
+      <div class="sidebar-footnote">Account details come from your Spotify profile.</div>
+    </aside>
+    <main class="app-shell" id="top">
+    <header class="topbar"><span class="top-note">K-POP MUSIC, PICKED FOR YOUR MOMENT</span><span class="connected-pill" id="connectedPill" hidden>● SPOTIFY CONNECTED</span></header>
+    <section class="hero">
+      <h1>Create your K-Pop Playlist</h1>
+      <p class="hero-copy">Tell us your mood, activity, and time.</p>
+    </section>
+
+    <section class="panel preferences">
+      <div class="panel-heading"><div><h2>Your preferences</h2></div></div>
+      <div class="field-grid">
+        <label class="field"><span>MOOD</span><select id="mood"><option>Happy</option><option>Sad</option><option>Calm</option><option>Energetic</option><option>Romantic</option></select></label>
+        <label class="field"><span>ACTIVITY</span><select id="activity"><option>Workout</option><option>Study</option><option>Relax</option><option>Party</option></select></label>
+        <label class="field"><span>TIME</span><select id="time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option></select></label>
+        <label class="field"><span>SONGS</span><select id="songCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+      </div>
+      <button class="primary-btn" id="findBtn">FIND MY MUSIC</button>
+      <p class="status" id="status" role="status">Choose your preferences and discover music.</p>
+    </section>
+
+    <section class="results-section" id="resultsSection" hidden>
+      <div class="result-top"><div><h2>Recommended tracks</h2></div><span class="result-count" id="resultCount">0 tracks</span></div>
+      <div class="prediction" id="prediction"></div>
+      <div class="track-list" id="trackList"></div>
+      <div class="playlist-panel">
+        <div><h3>Build your playlist</h3><p>Select 5–20 tracks to save them to your Spotify library.</p></div>
+        <div class="selection-line"><span id="selectedCount">0 selected</span><span>5–20 tracks</span></div>
+        <label class="field playlist-name"><span>PLAYLIST NAME</span><input id="playlistName" maxlength="100" value="My K-Pop Mix" placeholder="Give your playlist a name"></label>
+        <label class="privacy-check"><input type="checkbox" id="publicPlaylist"> Make playlist public</label>
+        <button class="spotify-btn" id="connectBtn">CONNECT ACCOUNT</button>
+        <p class="status" id="spotifyStatus" role="status">Connect your Spotify account to save the playlist.</p>
+      </div>
+    </section>
+    <footer><span>K-POP FINDER</span><span>POWERED BY MACHINE LEARNING + SPOTIFY</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

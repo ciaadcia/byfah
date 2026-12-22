@@ -1,0 +1,22 @@
+:root {
+  --bg: #0b0a0e;
+  --panel: #211d25;
+  --field: #2c2632;
+  --line: #493a53;
+  --text: #f8f5fb;
+  --muted: #c6bdcd;
+  --sky: #c7a5f4;
+  --sky-hover: #b995e3;
+}
+
+.sidebar { background: #17131c; border-color: var(--line); }
+.account-btn, .primary-btn, .spotify-btn {
+  background: var(--sky);
+  color: #21172c;
+  box-shadow: none;
+  text-shadow: none;
+}
+.account-btn:hover, .primary-btn:hover, .spotify-btn:hover { background: var(--sky-hover); }
+.logout-btn { border-color: #8f7699; }
+.field select:focus, .field input:focus { border-color: var(--sky); }
+.prediction { color: var(--sky); }

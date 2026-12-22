@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: kpop-playlist-finder-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    plan: free
+    envVars:
+      - key: FRONTEND_ORIGIN
+        sync: false

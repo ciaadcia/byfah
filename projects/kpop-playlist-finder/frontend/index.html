@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0b14">
+  <title>K-Pop Playlist Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar"><a class="brand" href="#top"><span class="brand-mark">♫</span> K-POP FINDER</a><span class="top-note">YOUR NEXT FAVORITE TRACK STARTS HERE</span></header>
+    <section class="hero" id="top">
+      <div class="eyebrow"><span class="pulse"></span> PERSONALIZED MUSIC DISCOVERY</div>
+      <h1>Find your next<br><span>K-Pop track.</span></h1>
+      <p class="hero-copy">A little mood check. A little machine learning.<br>And a playlist that feels like you.</p>
+    </section>
+
+    <section class="panel preferences">
+      <div class="panel-heading"><div><div class="eyebrow">01 / SET THE VIBE</div><h2>Your preferences</h2></div><span class="step-icon">✳</span></div>
+      <div class="field-grid">
+        <label class="field"><span>MOOD</span><select id="mood"><option>Happy</option><option>Sad</option><option>Calm</option><option>Energetic</option><option>Romantic</option></select></label>
+        <label class="field"><span>ACTIVITY</span><select id="activity"><option>Workout</option><option>Study</option><option>Relax</option><option>Party</option></select></label>
+        <label class="field"><span>TIME</span><select id="time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option></select></label>
+        <label class="field"><span>SONGS</span><select id="songCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+      </div>
+      <button class="primary-btn" id="findBtn">FIND MY MUSIC <span>↗</span></button>
+      <p class="status" id="status" role="status">Choose your preferences and discover music.</p>
+    </section>
+
+    <section class="results-section" id="resultsSection" hidden>
+      <div class="result-top"><div><div class="eyebrow">02 / YOUR MUSIC MATCH</div><h2>Made for this moment.</h2></div><span class="result-count" id="resultCount">0 tracks</span></div>
+      <div class="prediction" id="prediction"></div>
+      <div class="track-list" id="trackList"></div>
+      <div class="playlist-panel">
+        <div><div class="eyebrow">03 / MAKE IT YOURS</div><h3>Build your playlist</h3><p>Select 5–20 tracks to save them to your Spotify library.</p></div>
+        <div class="selection-line"><span id="selectedCount">0 selected</span><span>5–20 tracks</span></div>
+        <label class="field playlist-name"><span>PLAYLIST NAME</span><input id="playlistName" maxlength="100" value="My K-Pop Mix" placeholder="Give your playlist a name"></label>
+        <label class="privacy-check"><input type="checkbox" id="publicPlaylist"> Make playlist public</label>
+        <button class="spotify-btn" id="connectBtn">CONNECT SPOTIFY TO CREATE PLAYLIST <span>↗</span></button>
+        <p class="status" id="spotifyStatus" role="status">Your Spotify account is only connected when you choose to authorize it.</p>
+      </div>
+    </section>
+    <footer><span>K-POP FINDER</span><span>POWERED BY MACHINE LEARNING + SPOTIFY</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

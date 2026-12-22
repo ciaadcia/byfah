@@ -1,0 +1,38 @@
+LAPORAN REVISI — KHOFIFAH H AZ ZAHRA
+
+Perubahan:
+- Menghapus lapisan hujan diagonal dari seluruh halaman dan CSS; mempertahankan sakura jatuh yang ringan dengan dukungan prefers-reduced-motion.
+- Menggeser foto profil ke atas pada desktop dan menyesuaikan wadah foto; aset foto asli tetap digunakan.
+- Menghapus simbol panah dekoratif dari tombol, kartu, tautan, dan petunjuk gulir.
+- Memulihkan galeri design-graphic ke susunan kartu ringkas: 4 kolom desktop, 3 kolom tablet lanskap, dan 2 kolom layar kecil. Urutan dan seluruh 11 kartu dalam dua kelompok dipertahankan.
+- Mempertahankan enam label navigasi, halaman detail, isi, dan aset dari versi terbaru.
+- Merapikan kartu Experience agar isi dan gambar tetap berada di dalam batas kartu.
+- Mengganti filter Portfolio menjadi Design, UI/UX, dan Program.
+- Menghapus callout Design Gallery yang berulang di bawah kartu Portfolio.
+- Membatasi thumbnail halaman Design di dalam kotak gambar agar tidak meluber.
+- Menambahkan formulir nama, email, dan pesan di bagian bawah. Pengiriman menunggu alamat email penerima yang tepat.
+- Menampilkan tujuh kartu Design dari galeri asli langsung di filter Design pada Portfolio; filter UI/UX menampilkan empat proyek dari galeri UI/UX. Filter Design terbuka lebih dulu.
+- Menenangkan latar dengan warna midnight solid, mengurangi glow dan ornamen bintang berulang, serta mengurangi jumlah dan intensitas sakura.
+- Menambahkan K-Pop Playlist Finder sebagai proyek Program, beserta halaman detail dan source frontend/backend yang diberikan. Tidak ada tanggal, peran, atau capaian baru yang ditambahkan.
+- Menyertakan config.js dengan placeholder supaya antarmuka aplikasi dapat dimuat dan menunjukkan langkah konfigurasi; tidak ada kredensial Spotify yang dimasukkan.
+
+Yang dipertahankan:
+- Seluruh 13 halaman asli, halaman detail K-Pop baru, source project K-Pop, 202 aset asli, foto profil, tautan sosial, dan identitas visual anime ungu.
+- Konten dan susunan galeri yang cocok dengan sumber asli.
+
+Yang diverifikasi secara otomatis:
+- 14 halaman portfolio ditambah 1 halaman frontend aplikasi K-Pop, 202 aset asli, dan source frontend/backend K-Pop tersedia.
+- Referensi lokal src/href dan tautan fragmen internal tidak menunjukkan file/target yang hilang.
+- Menu utama berisi tepat enam label yang diminta.
+- Foto profil memiliki hash yang sama dengan versi asli.
+- Tidak ditemukan simbol panah yang diminta dihapus atau lapisan/animasi hujan diagonal.
+- app.js lolos pemeriksaan sintaks Node.js.
+- Portfolio berisi 7 kartu Design, 4 kartu UI/UX, dan 1 kartu Program; gambar dan tautan lokal yang tersedia mengarah ke file yang ada.
+- Referensi lokal src/href tidak mengarah ke file yang hilang; JavaScript frontend portfolio dan K-Pop serta sintaks Python backend lolos pemeriksaan sintaks.
+
+Batasan:
+- Browser menolak membuka file lokal untuk tinjauan visual; tata letak tidak diverifikasi lewat render browser pada ukuran 1440, 1280, 1024, 768, 430, 390, atau 360 px.
+- Screenshot pembanding tidak tersedia sebagai file pada materi yang dapat diakses.
+- Google Fonts dan Font Awesome tetap memerlukan koneksi internet.
+- Formulir belum dapat membuka email tujuan sampai alamat email penerima diberikan.
+- Rekomendasi dan pembuatan playlist K-Pop memerlukan Spotify Client ID, Redirect URI, backend Flask yang dideploy, serta rahasia Spotify pada environment backend. Fitur tersebut belum diuji atau diklaim live.
