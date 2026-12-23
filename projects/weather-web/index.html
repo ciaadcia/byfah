@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f1">
+  <title>Little Weather Club</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Little Weather Club home"><span class="brand-mark" aria-hidden="true"></span>little weather club</a>
+      <span class="top-note">a small weather check</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">A LITTLE LOOK OUTSIDE</p>
+      <h1>What's it like<br>out there?</h1>
+      <p class="subcopy">Find the weather in your corner of the world.</p>
+    </section>
+
+    <form class="search" id="search-form">
+      <label class="sr-only" for="city">City name</label>
+      <input id="city" name="city" placeholder="Search a city, e.g. Bandung" autocomplete="address-level2" required>
+      <button id="search-button" type="submit">Check weather <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="status" id="status" role="status">Type a city to get started.</p>
+
+    <section class="weather-card sunny" id="weather-card" aria-live="polite">
+      <div class="weather-meta">
+        <span class="place" id="place">YOUR PLACE</span>
+        <span class="condition" id="condition">Waiting for a city</span>
+      </div>
+      <div class="weather-main">
+        <div class="scene sunny-scene" id="scene" aria-hidden="true">
+          <div class="sun-art"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b><em></em></div>
+          <div class="hill hill-back"></div><div class="hill hill-front"></div>
+          <div class="cloud cloud-one"></div>
+        </div>
+        <div class="temperature" id="temperature">--<span>°</span></div>
+      </div>
+      <div class="outlook"><span class="outlook-label">A LITTLE FORECAST</span><strong id="outlook">Your forecast will show up here</strong></div>
+    </section>
+
+    <section class="metrics" aria-label="Weather details">
+      <article class="metric"><span class="metric-label">Humidity</span><strong id="humidity">--<small>%</small></strong></article>
+      <article class="metric"><span class="metric-label">Wind</span><strong id="wind">--<small>m/s</small></strong></article>
+      <article class="metric"><span class="metric-label">Pressure</span><strong id="pressure">--<small>hPa</small></strong></article>
+    </section>
+
+    <footer>Made for cloudy days and sunny moods</footer>
+  </main>
+  <dialog id="key-dialog">
+    <form method="dialog" class="key-form" id="key-form">
+      <button class="close" value="cancel" aria-label="Close">×</button>
+      <span class="eyebrow">ONE-TIME SETUP</span>
+      <h2>Add your weather key</h2>
+      <p>Your OpenWeatherMap key stays in this browser and is used to fetch city weather.</p>
+      <label for="api-key">API key</label>
+      <input id="api-key" type="password" autocomplete="off" placeholder="Paste API key" required>
+      <button class="save-key" value="default">Save key</button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
