@@ -13,6 +13,7 @@ Pembaruan:
 - Filter portfolio, navigasi mobile, active section indicator, dan reveal foto saat scroll menggunakan Vanilla JavaScript.
 - Source K-Pop Playlist Finder berada di projects/kpop-playlist-finder. Untuk menjalankan rekomendasi Spotify, isi frontend/config.js dan siapkan backend Flask sesuai README project. Kredensial rahasia harus tetap di environment backend.
 - Knight & Slime dapat dimainkan dari kategori Program pada bagian Portfolio. Halaman project-knight-slime.html memuat game browser dari games/knight-slime/.
+- Snake Game dapat dimainkan langsung di browser dari halaman `project-snake-game.html`, dengan TOP 5 lokal di perangkat.
 
 Catatan:
 - Tautan LinkedIn, GitHub, dan DOI dipertahankan dari file asli.

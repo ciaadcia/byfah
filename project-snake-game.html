@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#140d22">
+  <title>Snake Game — Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sakura-pages.css">
+</head>
+<body>
+  <div class="sakura-layer" aria-hidden="true"></div>
+  <header class="site-header">
+  <a class="site-logo" href="index.html#top" aria-label="Kembali ke beranda"><img src="assets/sakura-theme/logo-chibi.png" alt="Logo chibi"></a>
+  <nav aria-label="Menu utama">
+    <a href="index.html#experience">Experience</a><a href="index.html#portfolio">Portfolio</a><a href="index.html#skills">Skills</a><a href="index.html#certification">Certification</a><a href="index.html#journal">Journal</a><a href="index.html#organization">Organization</a><a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+  <main class="section project-detail">
+    <p class="section-kicker">PROGRAM / BROWSER GAME</p>
+    <h1>Snake Game</h1>
+    <p class="project-desc project-detail-copy">Snake Game bergaya pixel pink yang bisa dimainkan langsung di browser. Masukkan nama, makan makanan untuk menambah skor, hindari dinding dan tubuh sendiri, lalu lihat skor terbaikmu di TOP 5.</p>
+
+    <div class="project-detail-actions">
+      <a class="pill-button pill-primary" href="games/snake/index.html" target="_blank" rel="noopener">Mainkan di tab baru</a>
+      <a class="pill-button pill-secondary" href="index.html#portfolio">Kembali ke portfolio</a>
+    </div>
+
+    <div class="game-frame">
+      <iframe src="games/snake/index.html" title="Mainkan Snake Game" allow="fullscreen" allowfullscreen loading="eager"></iframe>
+    </div>
+
+    <section class="game-controls" aria-labelledby="controls-title">
+      <h2 id="controls-title">Cara bermain</h2>
+      <p>Ketik nama pemain dan pilih <strong>START</strong>. Gerakkan snake dengan <strong>tombol panah</strong> atau <strong>WASD</strong>. Tekan <strong>ESC</strong> untuk pause atau melanjutkan. Di ponsel, geser jari pada papan untuk mengubah arah. Skor TOP 5 disimpan di browser yang sedang digunakan.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
