@@ -703,3 +703,88 @@ body { overflow-x: hidden; }
   object-fit: contain;
   transform: none;
 }
+/* Mobile layout pass: keep navigation, hero and content inside the viewport. */
+@media (max-width: 700px) {
+  html, body { width: 100%; overflow-x: clip; }
+  .site-header {
+    top: max(8px, env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 9px;
+    padding: 7px 10px 9px;
+    white-space: normal;
+    background: rgba(26, 22, 34, .76);
+    border-color: rgba(200, 178, 223, .2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .site-logo { width: 38px; height: 38px; grid-column: 1; grid-row: 1; }
+  .site-header nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px 7px;
+    padding: 3px 0 0;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  .site-header nav a {
+    display: block;
+    padding: 6px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .08);
+  }
+  .hero-copy {
+    top: clamp(150px, 25svh, 225px);
+    left: 7%;
+    max-width: 58%;
+    font-size: clamp(29px, 9vw, 43px);
+  }
+  .hero-copy p { font-size: 14px; }
+  .lanyard { top: 12svh; right: 0; width: min(43vw, 190px); }
+  .scroll-spacer { height: 43svh; }
+  .foreground-layer { padding-top: 25vw; overflow: hidden; }
+  .foreground-layer > img { width: 150%; max-width: none; left: -25%; object-fit: contain; }
+  .foreground-layer > .experience-section,
+  .foreground-layer > .portfolio-section { width: 100%; padding: 32px 0 44px; }
+  .foreground-layer > .experience-section { margin-top: 0; }
+  .section-inner,
+  .experience-section .section-inner,
+  .foreground-layer > .portfolio-section .section-inner { width: calc(100% - 32px); max-width: 540px; }
+  .page-section h2, .info-section h2 { font-size: clamp(27px, 8vw, 36px); line-height: 1.08; margin-bottom: 18px; }
+  .experience-grid.drag-scroll { display: flex; grid-template-columns: none; gap: 13px; padding: 4px 2px 15px; overflow-x: auto; overflow-y: visible; scroll-snap-type: x mandatory; }
+  .experience-grid.drag-scroll > .experience-card { flex: 0 0 min(84vw, 360px); width: min(84vw, 360px); min-width: 0; padding: 18px; border-radius: 24px; scroll-snap-align: start; }
+  .experience-card .card-image { height: 145px; }
+  .portfolio-grid.drag-scroll { display: flex; gap: 13px; padding: 4px 2px 15px; overflow-x: auto; overflow-y: visible; scroll-snap-type: x mandatory; }
+  .portfolio-grid.drag-scroll > .portfolio-card { flex: 0 0 min(84vw, 360px); width: min(84vw, 360px); min-width: 0; padding: 16px; border-radius: 24px; scroll-snap-align: start; }
+  .portfolio-card .project-preview { height: clamp(145px, 45vw, 190px); border-radius: 15px; }
+  .portfolio-card > small { font-size: 11px; }
+  .portfolio-card > h3 { font-size: 18px; line-height: 1.2; overflow-wrap: anywhere; }
+  .portfolio-card p { font-size: 13px; line-height: 1.5; }
+  .portfolio-card > a:not(.project-preview) { font-size: 13px; }
+  .portfolio-filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+  .portfolio-filter { padding: 8px 12px; font-size: 11px; }
+  .drag-hint { margin: -11px 0 12px; font-size: 11px; }
+  .skill-groups { gap: 12px; }
+  .skill-card { width: 100%; padding: 18px; }
+  .journal-organization { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; width: calc(100% - 32px); }
+  .info-card { padding: 18px; overflow-wrap: anywhere; }
+  .info-card h3 { font-size: 17px; line-height: 1.35; }
+  .contact-inner { width: calc(100% - 32px); }
+  .contact-links { flex-wrap: wrap; gap: 12px 18px; }
+  #layer-3 > img { object-position: center top; }
+  #layer-4 .contact-section { padding: 28px 0 40px; }
+}
+@media (max-width: 380px) {
+  .site-header nav { gap: 4px; font-size: 10px; }
+  .site-header nav a { padding: 5px 6px; }
+  .hero-copy { max-width: 63%; }
+  .top-note { display: none; }
+  .portfolio-card > h3 { font-size: 16px; }
+}
