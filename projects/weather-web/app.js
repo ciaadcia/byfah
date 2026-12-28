@@ -59,6 +59,8 @@ form.addEventListener('submit', async (event) => {
     document.querySelector('#outlook').textContent = freezing && apiWeatherType === 'sunny' ? 'Freezing cold skies' : weatherType === 'snowy' ? 'Let it snow!' : weatherType === 'stormy' ? 'Thunder and lightning nearby' : weatherType === 'rainy' ? 'Rainy skies right now' : 'A little look outside';
     card.classList.remove('sunny', 'cloudy', 'rainy', 'snowy', 'stormy');
     card.classList.add(weatherType);
+    card.classList.toggle('freezing', freezing);
+    card.querySelector('.sun-art').hidden = freezing;
     status.textContent = `Here's the weather in ${location.name}.`;
   } catch (error) {
     status.textContent = error.message === 'city not found'
