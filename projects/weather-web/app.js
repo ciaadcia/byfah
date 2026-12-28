@@ -5,14 +5,14 @@ const status = document.querySelector('#status');
 const card = document.querySelector('#weather-card');
 
 function describeWeather(code) {
-  if (code === 0) return ['Clear sky', false];
-  if ([1, 2, 3].includes(code)) return ['Partly cloudy', false];
-  if ([45, 48].includes(code)) return ['Foggy', false];
-  if ([51, 53, 55, 56, 57].includes(code)) return ['Drizzle', true];
-  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return ['Rainy', true];
-  if ([71, 73, 75, 77, 85, 86].includes(code)) return ['Snowy', true];
-  if ([95, 96, 99].includes(code)) return ['Thunderstorm', true];
-  return ['Current conditions', false];
+  if (code === 0) return ['Clear sky', 'sunny'];
+  if ([1, 2, 3].includes(code)) return ['Partly cloudy', 'cloudy'];
+  if ([45, 48].includes(code)) return ['Foggy', 'cloudy'];
+  if ([51, 53, 55, 56, 57].includes(code)) return ['Drizzle', 'rainy'];
+  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return ['Rainy', 'rainy'];
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return ['Snowy', 'snowy'];
+  if ([95, 96, 99].includes(code)) return ['Thunderstorm', 'stormy'];
+  return ['Current conditions', 'cloudy'];
 }
 
 form.addEventListener('submit', async (event) => {
@@ -47,16 +47,16 @@ form.addEventListener('submit', async (event) => {
     const current = data.current;
     if (!current) throw new Error('Could not load weather');
 
-    const [condition, rainy] = describeWeather(current.weather_code);
+    const [condition, weatherType] = describeWeather(current.weather_code);
     document.querySelector('#place').textContent = [location.name, location.country].filter(Boolean).join(', ').toUpperCase();
     document.querySelector('#condition').textContent = condition;
     document.querySelector('#temperature').innerHTML = `${Math.round(current.temperature_2m)}<span>°</span>`;
     document.querySelector('#humidity').innerHTML = `${Math.round(current.relative_humidity_2m)}<small>%</small>`;
     document.querySelector('#wind').innerHTML = `${Number(current.wind_speed_10m).toFixed(1)}<small>m/s</small>`;
     document.querySelector('#pressure').innerHTML = `${Math.round(current.surface_pressure)}<small>hPa</small>`;
-    document.querySelector('#outlook').textContent = rainy ? 'Rainy skies right now' : 'A little look outside';
-    card.classList.toggle('rainy', rainy);
-    card.classList.toggle('sunny', !rainy);
+    document.querySelector('#outlook').textContent = weatherType === 'snowy' ? 'Let it snow!' : weatherType === 'stormy' ? 'Thunder and lightning nearby' : weatherType === 'rainy' ? 'Rainy skies right now' : 'A little look outside';
+    card.classList.remove('sunny', 'cloudy', 'rainy', 'snowy', 'stormy');
+    card.classList.add(weatherType);
     status.textContent = `Here's the weather in ${location.name}.`;
   } catch (error) {
     status.textContent = error.message === 'city not found'
