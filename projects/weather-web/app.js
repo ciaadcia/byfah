@@ -3,72 +3,65 @@ const cityInput = document.querySelector('#city');
 const button = document.querySelector('#search-button');
 const status = document.querySelector('#status');
 const card = document.querySelector('#weather-card');
-const dialog = document.querySelector('#key-dialog');
-const keyInput = document.querySelector('#api-key');
-let apiKey = localStorage.getItem('littleWeatherApiKey') || '';
 
-function showKeyDialog() {
-  if (typeof dialog.showModal === 'function') dialog.showModal();
-  else status.textContent = 'Your browser needs dialog support to add an API key.';
+function describeWeather(code) {
+  if (code === 0) return ['Clear sky', false];
+  if ([1, 2, 3].includes(code)) return ['Partly cloudy', false];
+  if ([45, 48].includes(code)) return ['Foggy', false];
+  if ([51, 53, 55, 56, 57].includes(code)) return ['Drizzle', true];
+  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return ['Rainy', true];
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return ['Snowy', true];
+  if ([95, 96, 99].includes(code)) return ['Thunderstorm', true];
+  return ['Current conditions', false];
 }
-
-document.querySelector('#key-form').addEventListener('submit', (event) => {
-  event.preventDefault();
-  const nextKey = keyInput.value.trim();
-  if (!nextKey) return;
-  apiKey = nextKey;
-  localStorage.setItem('littleWeatherApiKey', apiKey);
-  dialog.close();
-  status.textContent = 'Key saved in this browser. Search for a city.';
-});
-
-document.querySelector('.top-note').addEventListener('click', showKeyDialog);
-document.querySelector('.top-note').setAttribute('role', 'button');
-document.querySelector('.top-note').setAttribute('tabindex', '0');
-document.querySelector('.top-note').addEventListener('keydown', (event) => {
-  if (event.key === 'Enter' || event.key === ' ') showKeyDialog();
-});
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const city = cityInput.value.trim();
   if (!city) return;
-  if (!apiKey) {
-    status.textContent = 'Add your OpenWeatherMap key to get live weather.';
-    keyInput.value = '';
-    showKeyDialog();
-    return;
-  }
+
   button.disabled = true;
-  button.innerHTML = 'One moment…';
+  button.textContent = 'One moment…';
   status.textContent = 'Taking a look outside…';
   try {
-    const url = new URL('https://api.openweathermap.org/data/2.5/weather');
-    url.search = new URLSearchParams({ q: city, appid: apiKey, units: 'metric' });
-    const response = await fetch(url);
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.message || 'City not found');
+    const geoUrl = new URL('https://geocoding-api.open-meteo.com/v1/search');
+    geoUrl.search = new URLSearchParams({ name: city, count: '1', language: 'en', format: 'json' });
+    const geoResponse = await fetch(geoUrl);
+    if (!geoResponse.ok) throw new Error('Could not search for that city');
+    const geoData = await geoResponse.json();
+    const location = geoData.results?.[0];
+    if (!location) throw new Error('city not found');
 
-    const temp = Number(data.main.temp);
-    const humidity = Number(data.main.humidity);
-    const wind = Number(data.wind?.speed ?? 0);
-    const pressure = Number(data.main.pressure);
-    // Simple, transparent local rule of thumb for the demo forecast.
-    const rainy = humidity >= 78 || (humidity >= 68 && temp < 29);
-    document.querySelector('#place').textContent = (data.name || city).toUpperCase();
-    document.querySelector('#condition').textContent = data.weather?.[0]?.description || 'Current conditions';
-    document.querySelector('#temperature').innerHTML = `${Math.round(temp)}<span>°</span>`;
-    document.querySelector('#humidity').innerHTML = `${humidity}<small>%</small>`;
-    document.querySelector('#wind').innerHTML = `${wind.toFixed(1)}<small>m/s</small>`;
-    document.querySelector('#pressure').innerHTML = `${pressure}<small>hPa</small>`;
-    document.querySelector('#outlook').textContent = rainy ? 'Rainy skies ahead' : 'Sunny skies ahead';
+    const weatherUrl = new URL('https://api.open-meteo.com/v1/forecast');
+    weatherUrl.search = new URLSearchParams({
+      latitude: location.latitude,
+      longitude: location.longitude,
+      current: 'temperature_2m,relative_humidity_2m,wind_speed_10m,surface_pressure,weather_code',
+      temperature_unit: 'celsius',
+      wind_speed_unit: 'ms',
+      forecast_days: '1'
+    });
+    const weatherResponse = await fetch(weatherUrl);
+    if (!weatherResponse.ok) throw new Error('Could not load weather');
+    const data = await weatherResponse.json();
+    const current = data.current;
+    if (!current) throw new Error('Could not load weather');
+
+    const [condition, rainy] = describeWeather(current.weather_code);
+    document.querySelector('#place').textContent = [location.name, location.country].filter(Boolean).join(', ').toUpperCase();
+    document.querySelector('#condition').textContent = condition;
+    document.querySelector('#temperature').innerHTML = `${Math.round(current.temperature_2m)}<span>°</span>`;
+    document.querySelector('#humidity').innerHTML = `${Math.round(current.relative_humidity_2m)}<small>%</small>`;
+    document.querySelector('#wind').innerHTML = `${Number(current.wind_speed_10m).toFixed(1)}<small>m/s</small>`;
+    document.querySelector('#pressure').innerHTML = `${Math.round(current.surface_pressure)}<small>hPa</small>`;
+    document.querySelector('#outlook').textContent = rainy ? 'Rainy skies right now' : 'A little look outside';
     card.classList.toggle('rainy', rainy);
     card.classList.toggle('sunny', !rainy);
-    status.textContent = `Here's the weather in ${data.name || city}.`;
+    status.textContent = `Here's the weather in ${location.name}.`;
   } catch (error) {
-    status.textContent = error.message.toLowerCase().includes('city')
+    status.textContent = error.message === 'city not found'
       ? "Couldn't find that city. Try another one?"
-      : 'Could not load weather. Check your connection and API key.';
+      : 'Could not load weather. Check your connection and try again.';
   } finally {
     button.disabled = false;
     button.innerHTML = 'Check weather <span aria-hidden="true">→</span>';

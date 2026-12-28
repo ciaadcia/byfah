@@ -11,13 +11,13 @@
   <main class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Little Weather Club home"><span class="brand-mark" aria-hidden="true"></span>little weather club</a>
-      <span class="top-note">a small weather check</span>
+      <span class="top-note">live weather, no setup</span>
     </header>
 
     <section class="intro">
       <p class="eyebrow">A LITTLE LOOK OUTSIDE</p>
       <h1>What's it like<br>out there?</h1>
-      <p class="subcopy">Find the weather in your corner of the world.</p>
+      <p class="subcopy">Find the weather in your corner of the world. Just search a city.</p>
     </section>
 
     <form class="search" id="search-form">
@@ -49,19 +49,8 @@
       <article class="metric"><span class="metric-label">Pressure</span><strong id="pressure">--<small>hPa</small></strong></article>
     </section>
 
-    <footer>Made for cloudy days and sunny moods</footer>
+    <footer>Made for cloudy days and sunny moods · Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></footer>
   </main>
-  <dialog id="key-dialog">
-    <form method="dialog" class="key-form" id="key-form">
-      <button class="close" value="cancel" aria-label="Close">×</button>
-      <span class="eyebrow">ONE-TIME SETUP</span>
-      <h2>Add your weather key</h2>
-      <p>Your OpenWeatherMap key stays in this browser and is used to fetch city weather.</p>
-      <label for="api-key">API key</label>
-      <input id="api-key" type="password" autocomplete="off" placeholder="Paste API key" required>
-      <button class="save-key" value="default">Save key</button>
-    </form>
-  </dialog>
   <script src="app.js"></script>
 </body>
 </html>
