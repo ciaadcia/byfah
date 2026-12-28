@@ -101,7 +101,8 @@
       const filter = button.dataset.filter;
       portfolioFilters.forEach((item) => item.classList.toggle('is-active', item === button));
       portfolioCards.forEach((card) => {
-        card.hidden = filter !== 'all' && card.dataset.category !== filter;
+        const categories = (card.dataset.category || '').split(/\s+/);
+        card.hidden = filter !== 'all' && !categories.includes(filter);
       });
       document.querySelector('.portfolio-grid')?.scrollTo({ left: 0 });
     });

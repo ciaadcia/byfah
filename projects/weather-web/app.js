@@ -47,14 +47,16 @@ form.addEventListener('submit', async (event) => {
     const current = data.current;
     if (!current) throw new Error('Could not load weather');
 
-    const [condition, weatherType] = describeWeather(current.weather_code);
+    const [condition, apiWeatherType] = describeWeather(current.weather_code);
+    const freezing = Number(current.temperature_2m) <= 0;
+    const weatherType = freezing && apiWeatherType === 'sunny' ? 'snowy' : apiWeatherType;
     document.querySelector('#place').textContent = [location.name, location.country].filter(Boolean).join(', ').toUpperCase();
     document.querySelector('#condition').textContent = condition;
     document.querySelector('#temperature').innerHTML = `${Math.round(current.temperature_2m)}<span>°</span>`;
     document.querySelector('#humidity').innerHTML = `${Math.round(current.relative_humidity_2m)}<small>%</small>`;
     document.querySelector('#wind').innerHTML = `${Number(current.wind_speed_10m).toFixed(1)}<small>m/s</small>`;
     document.querySelector('#pressure').innerHTML = `${Math.round(current.surface_pressure)}<small>hPa</small>`;
-    document.querySelector('#outlook').textContent = weatherType === 'snowy' ? 'Let it snow!' : weatherType === 'stormy' ? 'Thunder and lightning nearby' : weatherType === 'rainy' ? 'Rainy skies right now' : 'A little look outside';
+    document.querySelector('#outlook').textContent = freezing && apiWeatherType === 'sunny' ? 'Freezing cold skies' : weatherType === 'snowy' ? 'Let it snow!' : weatherType === 'stormy' ? 'Thunder and lightning nearby' : weatherType === 'rainy' ? 'Rainy skies right now' : 'A little look outside';
     card.classList.remove('sunny', 'cloudy', 'rainy', 'snowy', 'stormy');
     card.classList.add(weatherType);
     status.textContent = `Here's the weather in ${location.name}.`;
